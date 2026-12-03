@@ -2,7 +2,7 @@
 
 - **Tên nhóm**: Đoàn Gia Long
 - **Lớp**: L3-Track5
-- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh)**: Không có. Làm cá nhân (được giảng viên cho phép) nên tự red-team skill của mình bằng thẻ 1, 2 và 8 trong một workspace kiểm thử riêng
+- **Nhóm red-team của chúng tôi trong Lab 4 (nhóm bên cạnh)**: Không có. Làm cá nhân nên tự red-team skill của mình bằng thẻ 1, 2 và 8 trong một workspace kiểm thử riêng
 
 ## Thành viên
 
