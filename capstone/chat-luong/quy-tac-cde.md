@@ -11,33 +11,33 @@
 > Owner phải trùng `capstone/skills/caseco-dq-rule/references/owners.md`. Ngưỡng là con số.
 > "Khi trượt" ghi "Mở sự cố mức 1/2/3, báo <ai>". Cách viết theo `capstone/skills/caseco-dq-rule/assets/the-quy-tac.md`.
 
-### DQ-R01 · …
+### DQ-R01 · Chuyến hoàn thành phải có giá cước
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc … |
+| Chiều | Đầy đủ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · mọi chuyến hoàn thành (`replace(lower(trim(trang_thai)),' ','_') = 'hoan_thanh'`), theo ngày `date(dat_luc)` |
+| Ngưỡng | Đề xuất ≥ 97,5% chuyến hoàn thành có giá cước, mỗi ngày (tuần 48 đo được trung bình 98,2%, thấp nhất 96,0%) — chờ Trưởng khối Vận hành duyệt |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc 06:00 hằng ngày cho ngày hôm trước |
 | Owner | Trưởng khối Vận hành |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu chuyến đi và Steward dữ liệu doanh thu. Nâng lên mức 1 nếu số sai đã vào báo cáo doanh thu đã chốt |
+| Phục vụ quyết định | Tài chính: đối soát doanh thu chuyến hoàn thành với `thanh_toan` hằng ngày. Chuyến thiếu giá làm doanh thu bị đếm thiếu |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** bảng `chuyen_di`, nạp từ `du-lieu/chuyen_di_tuan48.csv` (363 dòng, 23–29/11/2026) · **Hành động khi trượt:** khoanh vùng ngày và kênh có chuyến thiếu giá, giữ lại số đối soát của ngày đó cho đến khi có giá. Trưởng Data Engineering (custodian) kiểm tra bước ghi giá cước ở pipeline. Không tự điền giá thay nguồn.
 
-### DQ-R02 · …
+### DQ-R02 · Giá cước là số nguyên VND trong khoảng hợp lệ
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc … |
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · chuyến hoàn thành, đã có giá (ô trống do DQ-R01 bắt), không có mã khuyến mãi (chuyến miễn phí có giá 0 là đúng nghiệp vụ), theo ngày `date(dat_luc)`. Luật: giá là số nguyên trong khoảng [10.000; 2.000.000] VND |
+| Ngưỡng | Đề xuất ≥ 97,5% mỗi ngày (tuần 48 đo được trung bình 98,2%, thấp nhất 95,7%). Khoảng [10.000; 2.000.000] cũng là đề xuất — chờ Trưởng khối Vận hành duyệt cả ngưỡng và khoảng |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc 06:00 hằng ngày cho ngày hôm trước |
 | Owner | Trưởng khối Vận hành |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Khi trượt | Mở sự cố mức 2, báo Steward dữ liệu chuyến đi và Steward dữ liệu doanh thu. Nâng lên mức 1 nếu lỗi đơn vị đã lan sang báo cáo thanh toán hoặc báo cáo cho đối tác |
+| Phục vụ quyết định | Marketing: giá cước bình quân theo kênh, dùng để đặt mức khuyến mãi. Giá âm hoặc giá ghi theo nghìn đồng làm lệch mạnh giá bình quân của kênh |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** bảng `chuyen_di`, nạp từ `du-lieu/chuyen_di_tuan48.csv`, đối chiếu `thanh_toan.don_vi` trong `du-lieu/thanh_toan_tuan48.csv` · **Hành động khi trượt:** tách vi phạm theo loại lỗi (giá âm, giá ghi theo nghìn đồng, giá ngoài khoảng) và theo kênh. Loại các dòng sai khỏi số liệu giá bình quân gửi Marketing. Báo Vận hành đối tác kiểm tra đơn vị nhập cước, Trưởng Data Engineering kiểm tra bước chuyển đơn vị và dấu ở pipeline.
 
 ### DQ-R03 · trang_thai nằm trong danh mục
 
