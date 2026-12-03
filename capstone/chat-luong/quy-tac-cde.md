@@ -1,4 +1,4 @@
-# Quy tắc chất lượng cho CDE · Nhóm …
+# Quy tắc chất lượng cho CDE · Nhóm Đoàn Gia Long
 
 > **Cuối buổi (phần capstone 2:25–2:45):** dùng skill `caseco-dq-rule` nháp ít nhất hai quy tắc cho mỗi CDE
 > `chuyen_di.gia_cuoc_vnd`, `chuyen_di.trang_thai`, `chuyen_di.tai_xe_id`. Nhóm quyết ngưỡng và owner.
@@ -19,7 +19,7 @@
 | CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
 | Ngưỡng | … |
 | Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R01 · chạy lúc … |
-| Owner | … |
+| Owner | Trưởng khối Vận hành |
 | Khi trượt | … |
 | Phục vụ quyết định | … |
 
@@ -33,64 +33,64 @@
 | CDE và phạm vi | `chuyen_di.gia_cuoc_vnd` · … |
 | Ngưỡng | … |
 | Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R02 · chạy lúc … |
-| Owner | … |
+| Owner | Trưởng khối Vận hành |
 | Khi trượt | … |
 | Phục vụ quyết định | … |
 
 **Nguồn:** … · **Hành động khi trượt:** …
 
-### DQ-R03 · …
+### DQ-R03 · trang_thai nằm trong danh mục
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.trang_thai` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R03 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.trang_thai` · mọi dòng của `chuyen_di`; giá trị `trang_thai` ngoài danh mục trạng thái hợp lệ là vi phạm, ví dụ sai ký tự phân cách như "hoan thanh" |
+| Ngưỡng | ≥ 97,5% dòng đạt mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R03 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành (owner), Steward dữ liệu chuyến đi và Trưởng Data Engineering (custodian). Nâng mức 1 nếu số sai đã vào báo cáo tài chính hoặc bảng kê chi trả tài xế đã chốt; vi phạm còn dưới ngưỡng là mức 3 |
+| Phục vụ quyết định | Tài chính: đối soát doanh thu chuyến hoàn thành |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Claude Code (Opus 5.5), skill `caseco-dq-rule` nháp; nhóm đổi ngưỡng từ 100% sang ≥ 97,5%, chốt mức sự cố và bên dùng · **Hành động khi trượt:** cảnh báo
 
-### DQ-R04 · …
-
-| Trường | Giá trị |
-|---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.trang_thai` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R04 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
-
-**Nguồn:** … · **Hành động khi trượt:** …
-
-### DQ-R05 · …
+### DQ-R04 · trang_thai khớp giờ kết thúc
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.tai_xe_id` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R05 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Nhất quán |
+| CDE và phạm vi | `chuyen_di.trang_thai` · các dòng `chuyen_di` có `trang_thai` hoàn thành hoặc huỷ; vi phạm là chuyến hoàn thành thiếu `ket_thuc_luc`, hoặc chuyến huỷ lại có `ket_thuc_luc` |
+| Ngưỡng | 100% dòng đạt mỗi ngày (0 dòng vi phạm), vì đây là luật logic tuyệt đối |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R04 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành (owner), Steward dữ liệu chuyến đi và Trưởng Data Engineering (custodian). Nâng mức 1 nếu số sai đã vào báo cáo tài chính hoặc bảng kê chi trả tài xế đã chốt; vi phạm còn dưới ngưỡng là mức 3 |
+| Phục vụ quyết định | Data Science: mô hình dự báo tỷ lệ huỷ và thời gian chuyến |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Claude Code (Opus 5.5), skill `caseco-dq-rule` nháp; nhóm giữ ngưỡng 100%, chốt mức sự cố và bên dùng · **Hành động khi trượt:** cảnh báo
 
-### DQ-R06 · …
+### DQ-R05 · chuyến hoàn thành có tai_xe_id
 
 | Trường | Giá trị |
 |---|---|
-| Chiều | … |
-| CDE và phạm vi | `chuyen_di.tai_xe_id` · … |
-| Ngưỡng | … |
-| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R06 · chạy lúc … |
-| Owner | … |
-| Khi trượt | … |
-| Phục vụ quyết định | … |
+| Chiều | Đầy đủ |
+| CDE và phạm vi | `chuyen_di.tai_xe_id` · các dòng `chuyen_di` có `trang_thai` hoàn thành; vi phạm là `tai_xe_id` trống |
+| Ngưỡng | ≥ 97,5% dòng đạt mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R05 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành (owner), Steward dữ liệu chuyến đi và Trưởng Data Engineering (custodian). Nâng mức 1 nếu số sai đã vào báo cáo tài chính hoặc bảng kê chi trả tài xế đã chốt; vi phạm còn dưới ngưỡng là mức 3 |
+| Phục vụ quyết định | Tài chính: lập bảng kê chi trả thu nhập tài xế |
 
-**Nguồn:** … · **Hành động khi trượt:** …
+**Nguồn:** Claude Code (Opus 5.5), skill `caseco-dq-rule` nháp; nhóm đổi ngưỡng từ 100% sang ≥ 97,5%, chốt mức sự cố và bên dùng · **Hành động khi trượt:** cảnh báo
+
+### DQ-R06 · tai_xe_id đúng định dạng
+
+| Trường | Giá trị |
+|---|---|
+| Chiều | Hợp lệ |
+| CDE và phạm vi | `chuyen_di.tai_xe_id` · các dòng `chuyen_di` có `tai_xe_id` không trống; vi phạm là mã không đúng dạng TX + 4 chữ số (`^TX\d{4}$`), ví dụ có hậu tố chữ |
+| Ngưỡng | ≥ 97,5% dòng đạt mỗi ngày |
+| Đo bằng | `capstone/chat-luong/dq_rules.sql` DQ-R06 · chạy lúc 06:00 hằng ngày |
+| Owner | Trưởng khối Vận hành |
+| Khi trượt | Mở sự cố mức 2, báo Trưởng khối Vận hành (owner), Steward dữ liệu chuyến đi và Trưởng Data Engineering (custodian). Nâng mức 1 nếu số sai đã vào báo cáo tài chính hoặc bảng kê chi trả tài xế đã chốt; vi phạm còn dưới ngưỡng là mức 3 |
+| Phục vụ quyết định | Tài chính: lập bảng kê chi trả thu nhập tài xế |
+
+**Nguồn:** Claude Code (Opus 5.5), skill `caseco-dq-rule` nháp; nhóm đổi ngưỡng từ 100% sang ≥ 97,5%, chốt mức sự cố và bên dùng · **Hành động khi trượt:** cảnh báo
